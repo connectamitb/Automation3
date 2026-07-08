@@ -1,0 +1,98 @@
+Prompt 1 — impact analysis only
+
+Use this first:
+
+Use the playwright-pom-automation skill.
+
+Feature request: <describe the feature here>.
+
+Do impact analysis only.
+Do not modify files yet.
+
+Tell me:
+1. Files affected
+2. Tests affected
+3. Page Objects affected
+4. Regression risk
+5. Smallest safe implementation plan
+
+Example:
+
+Use the playwright-pom-automation skill.
+
+Feature request: add a test to verify removing an item from the cart.
+
+Do impact analysis only.
+Do not modify files yet.
+
+Tell me:
+1. Files affected
+2. Tests affected
+3. Page Objects affected
+4. Regression risk
+5. Smallest safe implementation plan
+Prompt 2 — implement after impact analysis
+
+After Claude gives the plan, say:
+
+Proceed with the smallest safe implementation.
+
+Keep selectors inside Page Objects.
+Do not refactor unrelated files.
+Run the affected test in Chromium first.
+
+That’s it.
+
+If you have very little time
+
+Use one combined prompt:
+
+Use the playwright-pom-automation skill.
+
+Add this feature: <feature request>.
+
+First do quick impact analysis.
+Then implement the smallest safe change.
+Keep selectors inside Page Objects.
+Do not refactor unrelated files.
+Run the affected test in Chromium first.
+
+This is okay in a 30-minute interview.
+
+Example feature prompt
+
+If he says: “Add remove item from cart test.”
+
+Use:
+
+Use the playwright-pom-automation skill.
+
+Add feature: verify user can remove Sauce Labs Backpack from the cart.
+
+First do quick impact analysis.
+Then implement the smallest safe change.
+Reuse existing Page Objects where possible.
+Keep selectors inside Page Objects.
+Do not refactor unrelated files.
+Run the affected test in Chromium first.
+
+Expected files affected:
+
+pages/InventoryPage.ts
+pages/CartPage.ts
+tests/checkout.spec.ts or new tests/cart.spec.ts
+
+Then you manually run:
+
+npx playwright test cart.spec.ts --project=chromium
+
+or if it added to checkout:
+
+npx playwright test checkout.spec.ts --project=chromium
+
+Then regression:
+
+npx playwright test --project=chromium
+Your simple rule
+Do not edit SKILL.md during demo.
+Use SKILL.md to control feature work.

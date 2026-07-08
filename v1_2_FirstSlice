@@ -1,0 +1,5 @@
+Use the playwright-pom-automation skill.
+
+Build the first login slice only.
+Keep it small.
+Run the login test in Chromium.

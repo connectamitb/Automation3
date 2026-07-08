@@ -1,0 +1,7 @@
+Yes, run Chromium regression now.
+
+Do not remove example.spec.ts yet.
+Just run:
+npx playwright test --project=chromium
+
+Report what passed or failed.
